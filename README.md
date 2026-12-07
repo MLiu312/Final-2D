@@ -5,7 +5,7 @@
 
 
 ### Milestone 2
-TODO.
+A technical problem I encountered while building my final was how to prevent players from jumping midair, if they fell off a platform but had not used their jump earlier. To fix this, I decided to track whenever the player left a platform, similar to how I tracked whenever the player landed on a platform or the ground, using OnCollision. This time, I used OnCollsionExit2D, which triggers whenever the player leaves contact with an Collider. It checks the gameObject's tag, and if it is a "Ground" object it will manually set _isGrounded to False, preventing a midair jump.
 
 ## Playtesting Reports
 ### Milestone 1
@@ -33,10 +33,14 @@ The deer can sometimes float above ground when walking up slopes.
 
 ### Milestone 2
 #### Report 1
-TODO.
+Final 2D
+
+Everything works fine, and the map is very fun to explore. The UI is a little too big (some of the text is very slightly off screen), but it is still perfectly legible. Collision hitboxes seem to be a little inconsistent and sometimes items would explode directly on the platform when kicked, though most were fine and acted normally.
 
 #### Report 2
-TODO.
+Final 2D
+
+The environment is very colorful and the animations are incredibly fluid. The level design is good, though I wish the platforms were a slightly more distinct color, and a little smaller, so they were easier to distinguish from the background. The kick could have a little more force behind it, and it seems to have a relatively inconsistent hitbox, as sometimes I would kick an item and it would not explode on hitting the ground. 
 
 ## Open-Source Assets
 - [Interior sprites](https://rcpstd.itch.io/interior-tileset-asset-pack-16x16)
