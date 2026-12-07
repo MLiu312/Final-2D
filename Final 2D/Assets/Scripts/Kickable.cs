@@ -1,13 +1,17 @@
 using UnityEngine;
 
 // Add an enum to represent an item's rarity.
-
+public enum Rarity { 
+    common,
+    uncommon,
+    rare
+}
 public class Kickable : MonoBehaviour
 {
     [SerializeField] private Rigidbody2D _rigidbody;
     [SerializeField] private GameObject _explosionVfxPrefab;
     // Add a member variable to represent this item's rarity.
-    [SerializeField] string rarity;
+    [SerializeField] private Rarity rarity;
     private bool _wasKicked;
     private GameController _gameController;
 
@@ -33,16 +37,20 @@ public class Kickable : MonoBehaviour
     private void OnCollisionEnter2D(Collision2D collision)
     {
         // If this object was kicked, explode.
-        if (_wasKicked) {
+        if (_wasKicked && !collision.gameObject.tag.Equals("Player")) {
             Explode();
         }
+        //ITEMS SHOULD ONLY EXPLODE IF IT HITS A SPECIFIC THING
     }
 
     // ------------------------------------------------------------------------
     private void Explode()
     {
         // Create the explosion VFX.
+        GameObject explosionVFX = Instantiate(_explosionVfxPrefab);
+        explosionVFX.transform.position = transform.position;
 
         // Destroy this item.
+        Destroy(gameObject);
     }
 }

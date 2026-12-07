@@ -57,6 +57,7 @@ public class Player : MonoBehaviour
 
         _animator.SetBool("walking", _rigidbody.linearVelocity.x != 0.0f);
     }
+
     // ------------------------------------------------------------------------
     private void Kick()
     {
@@ -84,7 +85,23 @@ public class Player : MonoBehaviour
     {
         if (collision.gameObject.tag.Equals("Ground"))
         {
-            _isGrounded = true;
+            foreach (ContactPoint2D contact in collision.contacts)
+            {
+                if (contact.normal.y > 0.5f)
+                {
+                    _isGrounded = true;
+                    break;
+                }
+            }
         }
     }
+
+    private void OnCollisionExit2D(Collision2D collision)
+    {
+        if (collision.gameObject.tag.Equals("Ground"))
+        {
+            _isGrounded = false;
+        }
+    }
+    
 }
